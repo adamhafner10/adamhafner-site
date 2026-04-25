@@ -4,6 +4,12 @@ import { useEffect, useRef, useState } from "react";
 
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#@$%&*+=<>/01234567890";
 
+/**
+ * Per-character reservation: each slot's width is set by the FINAL character
+ * (rendered invisibly), and the scrambled character is overlaid absolutely.
+ * This means letter-by-letter swaps never change the box width, so the line
+ * stops jittering on mobile where Geist's per-glyph width differences add up.
+ */
 export function TextScramble({
   text,
   className = "",
@@ -15,8 +21,6 @@ export function TextScramble({
   durationMs?: number;
   delayMs?: number;
 }) {
-  // Render the real text on the server and on the very first client paint
-  // so SSR markup matches. After mount, scramble.
   const [out, setOut] = useState(text);
   const ref = useRef<number | null>(null);
 
@@ -48,9 +52,22 @@ export function TextScramble({
     };
   }, [text, durationMs, delayMs]);
 
+  const finalChars = text.split("");
+  const visibleChars = out.split("");
+
   return (
     <span className={className} aria-label={text}>
-      {out}
+      {finalChars.map((finalChar, i) => (
+        <span
+          key={i}
+          aria-hidden
+          className="relative inline-block align-baseline"
+          style={{ whiteSpace: "pre" }}
+        >
+          <span className="invisible">{finalChar}</span>
+          <span className="absolute inset-0">{visibleChars[i] ?? finalChar}</span>
+        </span>
+      ))}
     </span>
   );
 }
