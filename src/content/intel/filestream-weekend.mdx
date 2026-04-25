@@ -1,0 +1,85 @@
+---
+title: How I Shipped FileStream in a Weekend
+lede: Live video review for our team. Hetzner box, Docker Compose, FastAPI plus Next.js plus Celery, deployed and earning its keep by Sunday night. The actual playbook, the real prompts, the parts that broke.
+category: Build Log
+date: 2026-04-15
+readMin: 7
+---
+
+## The problem we had on Friday
+
+The Cadence team reviews ad creative all day. The bottleneck wasn't the review, it was the round-trip. Slack threads, dropped Loom links, "wait can you re-upload that," six tabs open per creative.
+
+I needed one URL where anyone on the team could drop a video, anyone else could scrub it, leave timestamped comments, and the whole thing would be searchable a month later.
+
+By Friday night I'd named it FileStream and written the spec on a napkin.
+
+## How to use this
+
+<NumberedSteps>
+  <Step n="01">Don't start with the framework decision. Start with the one screen the user will stare at the most.</Step>
+  <Step n="02">Use **Prompt 1** to generate the schema and the route map. Lock that before any UI.</Step>
+  <Step n="03">Spin up a Hetzner CX22 (€4/mo, 4 vCPU, 8GB) and put the whole thing behind Docker Compose. Don't touch Kubernetes. You don't need it.</Step>
+  <Step n="04">Use **Prompt 2** to generate the player + comment pane in one shot. Iterate from there.</Step>
+  <Step n="05">Deploy on Sunday morning. Use the rest of the day to remove every feature you don't need.</Step>
+</NumberedSteps>
+
+## The stack
+
+Boring on purpose. Every one of these is something I've shipped before, so the only new thing I'm fighting is the product.
+
+| Layer | Choice | Why |
+|-------|--------|-----|
+| Frontend | Next.js 16 + RSC | Same stack as everything else. Zero context switch. |
+| Backend | FastAPI | Fastest path from `def` to a live route. |
+| Queue | Celery + Redis | Video transcoding without blocking the request. |
+| Storage | S3-compatible (Backblaze B2) | $5/TB. Don't pay for AWS egress. |
+| Host | Hetzner CX22 + Docker Compose | One box. One `docker compose up -d`. |
+| TLS | Caddy | Let's Encrypt without thinking about it. |
+
+The whole `docker-compose.yml` is 64 lines.
+
+## Prompt 1 — The Schema and Route Map
+
+This is the prompt I ran first. It shaped every file that came after.
+
+<Prompt id="filestream-weekend.schema" />
+
+The "if you can't, push back" line is the one that earned its keep. The first run came back with 11 tables. I asked which flow we should cut, and the model came back with: "kill the digest emails for v1, you can rebuild the data from the comment table later." That was the right call. Saved me a day.
+
+## Prompt 2 — The Player and Comment Pane
+
+Single screen, the only one that matters. Everything else is plumbing.
+
+<Prompt id="filestream-weekend.player" />
+
+It came back with three questions instead of generating. That's the right move. I answered them, ran the prompt again, and shipped the file straight to production.
+
+## The parts that broke
+
+A few honest things, in case you build something similar.
+
+### Celery + Docker Compose networking
+
+The Celery worker couldn't reach Redis on first boot because I'd set `REDIS_URL=redis://localhost` instead of `redis://redis`. Compose service names are the hostnames. Lost 40 minutes on this one. Worth knowing.
+
+### Backblaze CORS
+
+S3-compatible doesn't always mean CORS-compatible. Backblaze needs the bucket-level CORS rules set via their API, not their dashboard. Took longer than the rest of the storage layer combined.
+
+### The video tag's `seekable` lie
+
+Chrome will report a video as seekable before the metadata loads. If you wire scrubbing on the first `loadeddata`, your first three seek attempts get swallowed. Fix: wait for `loadedmetadata`, then enable.
+
+## What it cost
+
+| Line item | Cost |
+|-----------|------|
+| Hetzner CX22 | €4.51/month |
+| Backblaze B2 (first 10GB free) | $0 |
+| Domain (already had it) | $0 |
+| Total weekend cost | About one nice dinner |
+
+Two days, one box, one product the team uses every day now. The lesson isn't the stack. The lesson is that the cost of building the thing is now lower than the cost of writing the doc that explains why you'd want the thing.
+
+So just build it.
