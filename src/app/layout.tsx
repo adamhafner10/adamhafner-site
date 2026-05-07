@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { AmbientBackground } from "@/components/ambient-background";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,20 +15,20 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Adam Hafner — AI Operator",
+  title: "Adam Hafner — AI for the rest of us",
   description:
-    "Builder's log from the chair where the prompts get written. Field notes on AI, growth, and the systems that make them ship.",
+    "Free AI prompts, frameworks, and systems from the founder of Cadence. Real workflows from real client work, not hype.",
   metadataBase: new URL("https://adamhafner.com"),
   openGraph: {
-    title: "Adam Hafner — AI Operator",
+    title: "Adam Hafner — AI for the rest of us",
     description:
-      "Builder's log from the chair where the prompts get written. Field notes on AI, growth, and the systems that make them ship.",
+      "Free AI prompts, frameworks, and systems from the founder of Cadence.",
     type: "website",
   },
 };
 
 export const viewport = {
-  themeColor: "#000000",
+  themeColor: "#f5f0e8",
   viewportFit: "cover" as const,
   width: "device-width",
   initialScale: 1,
@@ -43,12 +42,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="grain relative min-h-full flex flex-col bg-(--color-bg) text-(--color-fg) selection:bg-(--color-oxblood)">
-        <AmbientBackground />
+      <body className="relative min-h-full flex flex-col bg-(--color-bg) text-(--color-fg) selection:bg-(--color-oxblood)">
         <SiteNav />
-        <main className="relative z-10 flex-1 pt-24">{children}</main>
+        <main className="relative flex-1 pt-24">{children}</main>
         <SiteFooter />
       </body>
     </html>
