@@ -2,70 +2,113 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const items = [
   { href: "/", label: "Home" },
-  { href: "/intel", label: "Intel" },
-  { href: "/work", label: "Work" },
+  { href: "/resources", label: "Resources" },
+  { href: "/work-with-me", label: "Work With Me" },
+  { href: "/about", label: "About" },
 ];
 
 export function SiteNav() {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
   return (
     <header
-      className="fixed inset-x-0 z-50 flex items-center justify-between px-4 sm:px-6 md:px-10"
-      style={{ top: "max(1rem, env(safe-area-inset-top))" }}
+      className="fixed inset-x-0 z-50 bg-(--color-bg)/80 backdrop-blur-md border-b hairline"
+      style={{ top: "0" }}
     >
-      <Link href="/" className="group flex items-center gap-2.5">
-        <span className="grid place-items-center size-7 rounded-md bg-white text-black font-mono text-[11px] font-bold leading-none tracking-tight">
-          AH
-        </span>
-        <span className="hidden sm:inline text-sm font-medium tracking-tight">
-          Adam Hafner
-        </span>
-      </Link>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-10 h-16 flex items-center justify-between">
+        <Link href="/" className="group flex items-center gap-2.5" onClick={() => setOpen(false)}>
+          <span className="grid place-items-center size-7 rounded-md bg-(--color-fg) text-(--color-bg) font-mono text-[11px] font-bold leading-none tracking-tight">
+            AH
+          </span>
+          <span className="hidden sm:inline text-sm font-semibold tracking-tight text-(--color-fg)">
+            Adam Hafner
+          </span>
+        </Link>
 
-      <nav
-        aria-label="Primary"
-        className="flex items-center gap-0.5 sm:gap-1 rounded-full border hairline bg-black/70 backdrop-blur-md p-1"
-      >
-        {items.map((it) => {
-          const active =
-            it.href === "/"
-              ? pathname === "/"
-              : pathname === it.href || pathname?.startsWith(it.href + "/");
-          return (
+        <nav
+          aria-label="Primary"
+          className="hidden md:flex items-center gap-1"
+        >
+          {items.map((it) => {
+            const active =
+              it.href === "/"
+                ? pathname === "/"
+                : pathname === it.href || pathname?.startsWith(it.href + "/");
+            return (
+              <Link
+                key={it.href}
+                href={it.href}
+                className={cn(
+                  "relative px-3.5 py-1.5 text-[13px] font-medium tracking-wide rounded-full transition-colors",
+                  active
+                    ? "bg-(--color-fg) text-(--color-bg)"
+                    : "text-(--color-muted) hover:text-(--color-fg)",
+                )}
+              >
+                {it.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="hidden md:block">
+          <Link
+            href="/work-with-me"
+            className="inline-flex items-center rounded-full bg-(--color-oxblood) text-white px-4 py-1.5 text-[13px] font-medium tracking-wide hover:bg-(--color-oxblood-bright) transition-colors"
+          >
+            Work with me
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="md:hidden grid place-items-center size-9 rounded-md border hairline text-(--color-fg) hover:bg-(--color-card)"
+          aria-label="Toggle menu"
+        >
+          {open ? <X className="size-4" /> : <Menu className="size-4" />}
+        </button>
+      </div>
+
+      {open && (
+        <div className="md:hidden border-t hairline bg-(--color-bg)">
+          <nav className="mx-auto max-w-7xl px-5 py-4 flex flex-col">
+            {items.map((it) => {
+              const active =
+                it.href === "/"
+                  ? pathname === "/"
+                  : pathname === it.href || pathname?.startsWith(it.href + "/");
+              return (
+                <Link
+                  key={it.href}
+                  href={it.href}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "py-3 text-base font-medium border-b hairline last:border-b-0",
+                    active ? "text-(--color-fg)" : "text-(--color-muted)",
+                  )}
+                >
+                  {it.label}
+                </Link>
+              );
+            })}
             <Link
-              key={it.href}
-              href={it.href}
-              className={cn(
-                "relative px-3 sm:px-4 py-1.5 text-[12px] sm:text-[13px] tracking-wide rounded-full transition-colors",
-                active
-                  ? "bg-white text-black"
-                  : "text-white/75 hover:text-white",
-              )}
+              href="/work-with-me"
+              onClick={() => setOpen(false)}
+              className="mt-4 inline-flex items-center justify-center rounded-full bg-(--color-oxblood) text-white px-5 py-3 text-sm font-medium"
             >
-              {it.label}
+              Work with me
             </Link>
-          );
-        })}
-      </nav>
-
-      <a
-        href="mailto:adamhafner10@gmail.com"
-        className="hidden md:inline-flex items-center rounded-full border hairline px-4 py-1.5 text-[13px] tracking-wide text-white/85 hover:bg-white hover:text-black transition-colors"
-      >
-        Get in touch
-      </a>
-      {/* Mobile: just a small mail glyph keeps the brand+nav balanced */}
-      <a
-        href="mailto:adamhafner10@gmail.com"
-        aria-label="Email Adam"
-        className="md:hidden grid place-items-center size-7 rounded-md border hairline text-white/80 hover:bg-white hover:text-black transition-colors font-mono text-[11px]"
-      >
-        @
-      </a>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
