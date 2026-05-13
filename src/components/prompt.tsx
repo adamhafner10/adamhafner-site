@@ -1,4 +1,4 @@
-import { PROMPTS } from "@/content/intel/_prompts";
+import { PROMPTS } from "@/content/resources/_prompts";
 import { CopyPrompt } from "./copy-prompt";
 
 export function Prompt({ id }: { id: string }) {
