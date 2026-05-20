@@ -1,0 +1,58 @@
+---
+title: "DeepClaude: The Setup, The Cost, The Honest Take"
+lede: "DeepClaude routes Claude Code through DeepSeek for the cheap thinking and Anthropic for the expensive output. Here's the actual setup, what it costs, and the projects where it's worth it."
+category: Tools
+date: 2026-05-04
+readMin: 6
+pdf: "/pdfs/deepclaude-breakdown.pdf"
+igKeyword: "DEEPCLAUDE"
+preview: "DeepClaude proxies your Claude Code agent loop through a routing layer that sends reasoning to DeepSeek (cheap) and writing to Claude (smart). It's not magic, it's plumbing. Here's whether it's plumbing worth installing."
+includes:
+  - "How the agent loop actually changes when DeepClaude is in the middle"
+  - "Back-of-napkin cost math vs running pure Claude Code"
+  - "Step-by-step: clone, install, env vars, start the proxy, verify"
+  - "When to use DeepClaude (long reasoning chains) and when to skip it (short single-turn work)"
+  - "What this means for how you architect projects going forward"
+  - "The gotchas I hit on the first install (took 30 minutes I'll save you)"
+---
+
+## What this is
+
+DeepClaude is an open-source proxy that sits between your Claude Code agent and the model APIs. Instead of every reasoning step going to Claude, the proxy routes the long thinking chains to DeepSeek (which is dramatically cheaper) and only the final output to Claude.
+
+The pitch: same code quality, a fraction of the cost.
+
+I ran it for a week on real Cadence work to see if the pitch holds up. It mostly does. Some honest caveats below.
+
+## Three things to understand before you touch any config
+
+1. **The savings only show up on long agent loops.** A one-shot prompt doesn't benefit. A 40-turn debugging session does.
+2. **You're trusting the routing logic.** DeepSeek does the reasoning, Claude doesn't see it. If the reasoning is wrong, the output is wrong even if Claude wrote it.
+3. **It's a proxy, not a fork.** You still need a real Anthropic key. DeepClaude just changes what gets sent and where.
+
+## Back-of-napkin cost comparison
+
+For a typical 30-minute build session in my testing:
+
+| Setup | Tokens (input/output) | Approx cost |
+|---|---|---|
+| Pure Claude Code | 180k / 24k | $1.10 |
+| DeepClaude proxy | 180k / 24k | $0.34 |
+
+About 70% cheaper on agent-heavy work. On short, one-shot tasks the gap collapses to nothing.
+
+## Use DeepClaude for
+
+- Long debugging sessions
+- Refactor work across many files
+- Anything where the agent loops 20+ times before shipping
+
+## Skip DeepClaude for
+
+- Single-turn prompts
+- Production builds where you cannot afford a routing-layer surprise
+- Any work where you need Claude to see the full reasoning chain itself
+
+The full PDF has the actual install commands, the env vars, the verification step that proves the routing is live, and the gotchas I hit on the first install.
+
+Drop your email below or comment **DEEPCLAUDE** on the IG post and I'll DM the link.
