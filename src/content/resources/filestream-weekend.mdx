@@ -1,9 +1,17 @@
 ---
-title: How I Shipped FileStream in a Weekend
-lede: Live video review for our team. Hetzner box, Docker Compose, FastAPI plus Next.js plus Celery, deployed and earning its keep by Sunday night. The actual playbook, the real prompts, the parts that broke.
-category: Build Log
+title: "How I Shipped FileStream in a Weekend"
+lede: "Live video review for our team. Hetzner box, Docker Compose, FastAPI plus Next.js plus Celery, deployed and earning its keep by Sunday night. The actual playbook, the real prompts, the parts that broke."
+category: Field Notes
 date: 2026-04-15
 readMin: 7
+preview: "Two days, one box, one product the Cadence team uses every day. The whole stack, the two prompts that wrote most of it, and the three things that broke. No PDF on this one, the full write-up is right here."
+includes:
+  - "The Friday-night napkin spec"
+  - "The full stack and why each piece was boring on purpose"
+  - "Prompt 1: schema and route map (saved a day)"
+  - "Prompt 2: player and comment pane (single screen, generated in one shot)"
+  - "What it actually cost (about one nice dinner)"
+  - "The parts that broke and how I unstuck them"
 ---
 
 ## The problem we had on Friday
@@ -39,7 +47,7 @@ Boring on purpose. Every one of these is something I've shipped before, so the o
 
 The whole `docker-compose.yml` is 64 lines.
 
-## Prompt 1 — The Schema and Route Map
+## Prompt 1, the schema and route map
 
 This is the prompt I ran first. It shaped every file that came after.
 
@@ -47,7 +55,7 @@ This is the prompt I ran first. It shaped every file that came after.
 
 The "if you can't, push back" line is the one that earned its keep. The first run came back with 11 tables. I asked which flow we should cut, and the model came back with: "kill the digest emails for v1, you can rebuild the data from the comment table later." That was the right call. Saved me a day.
 
-## Prompt 2 — The Player and Comment Pane
+## Prompt 2, the player and comment pane
 
 Single screen, the only one that matters. Everything else is plumbing.
 
@@ -67,7 +75,7 @@ The Celery worker couldn't reach Redis on first boot because I'd set `REDIS_URL=
 
 S3-compatible doesn't always mean CORS-compatible. Backblaze needs the bucket-level CORS rules set via their API, not their dashboard. Took longer than the rest of the storage layer combined.
 
-### The video tag's `seekable` lie
+### The video tag's seekable lie
 
 Chrome will report a video as seekable before the metadata loads. If you wire scrubbing on the first `loadeddata`, your first three seek attempts get swallowed. Fix: wait for `loadedmetadata`, then enable.
 
