@@ -32,9 +32,9 @@ export function SiteFooter() {
             <span className="text-sm font-semibold tracking-tight">Adam Hafner</span>
           </div>
           <p className="mt-3 text-sm text-(--color-muted) max-w-md leading-relaxed">
-            I help founders build an Authority Engine, the AI-powered content
-            system that turns posts into paying clients. Everything I share is
-            from the work, not the deck.
+            I help business owners build the Operator Stack, the AI-powered
+            content engine that turns posts into paying clients. Everything I
+            share is from the work, not the deck.
           </p>
         </div>
 

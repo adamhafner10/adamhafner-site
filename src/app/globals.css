@@ -1,29 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  /* Midnight + Amber — warm cream paper, deep navy ink, single amber accent */
-  --color-bg: #f4efe4;
-  --color-bg-2: #ece4d3;
-  --color-fg: #14213d;
-  --color-muted: #3a4560;
-  --color-muted-2: #6b7488;
-  --color-line: #e2daca;
-  --color-line-2: #d5cab3;
+  /* Vercel-style: near-black ink on white, hairline grays, single oxblood accent */
+  --color-bg: #ffffff;
+  --color-bg-2: #fafafa;
+  --color-fg: #0a0a0a;
+  --color-muted: #575757;
+  --color-muted-2: #8f8f8f;
+  --color-line: #eaeaea;
+  --color-line-2: #dcdcdc;
   --color-card: #ffffff;
-  --color-card-2: #fbf6ec;
+  --color-card-2: #fafafa;
 
-  /* One accent: amber. Used sparingly against navy ink. */
-  --color-accent: #e0a526;
-  --color-accent-bright: #edb63a;
-  --color-accent-deep: #9c6e10;
-  --color-accent-soft: #f7e7c0;
-  /* Legacy aliases (older class names) now resolve to amber, not oxblood */
-  --color-oxblood: #e0a526;
-  --color-oxblood-bright: #edb63a;
-  --color-oxblood-deep: #9c6e10;
+  /* One accent: oxblood */
+  --color-accent: #7a1f2b;
+  --color-accent-bright: #96263a;
+  --color-accent-deep: #5a141d;
+  --color-accent-soft: #f5e4e6;
+  --color-oxblood: #7a1f2b;
+  --color-oxblood-bright: #96263a;
+  --color-oxblood-deep: #5a141d;
 
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-geist-sans);
+  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -44,13 +43,19 @@ body {
   color: var(--color-bg);
 }
 
-/* Serif display for headings, in the spirit of the #8 layout */
-.font-display { font-family: var(--font-display), Georgia, serif; }
+/* Vercel-style display: Geist, heavy weight, tight tracking */
+.font-display { font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif; }
 .display-serif {
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.02;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.0;
+}
+.grid-lines {
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }

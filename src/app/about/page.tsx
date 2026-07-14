@@ -19,8 +19,8 @@ export default function AboutPage() {
 
       <div className="prose-edit mt-10 max-w-none">
         <p>
-          I help founders build an Authority Engine, the AI-powered content
-          system that turns posts into paying clients. No content team, no
+          I help business owners build the Operator Stack, an AI-powered content
+          engine that turns posts into paying clients. No content team, no
           living in the DMs.
         </p>
         <p>
@@ -33,8 +33,8 @@ export default function AboutPage() {
         <p>
           The pattern I kept seeing was always the same. A great operator with a
           real offer, stuck being the bottleneck on content. So I built a
-          repeatable engine around it. Attract with content, Amplify with ads,
-          Automate with AI. Same three moving parts every time.
+          repeatable system around it. Build the Engine, sharpen the Signal, add
+          the Amplifier. Same three parts every time.
         </p>
         <p>
           These days I work with a small number of founders to build that engine
