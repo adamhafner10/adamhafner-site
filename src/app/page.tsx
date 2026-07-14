@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/reveal";
 import { ResourceCard } from "@/components/resource-card";
 import { NewsletterInline } from "@/components/newsletter-inline";
-import { PortraitCard } from "@/components/portrait-card";
 import {
   IconInstagram,
   IconTikTok,
@@ -12,109 +10,232 @@ import {
 } from "@/components/social-icons";
 import { getAllResources } from "@/lib/resources";
 
+const BOOK = "https://book.adamhafner.com";
+
+const engine = [
+  {
+    k: "Attract",
+    tag: "Content",
+    v: "The signal that pulls the right owners to you, so the feed does the prospecting.",
+  },
+  {
+    k: "Amplify",
+    tag: "Ads",
+    v: "Paid that pours fuel on what already works, so reach stops being random.",
+  },
+  {
+    k: "Automate",
+    tag: "AI",
+    v: "The tooling that runs the engine and gives you back your week, built with you.",
+  },
+];
+
 export default async function Home() {
   const featured = (await getAllResources()).slice(0, 3);
 
   return (
     <>
-      {/* HERO — mirrors Mav: eyebrow, simple H1, body, two CTAs, social row, portrait right */}
+      {/* HERO */}
       <section className="relative">
-        <div className="mx-auto max-w-6xl px-5 md:px-10 pt-2 md:pt-10 pb-16 md:pb-24">
-          <div className="grid gap-10 md:gap-16 md:grid-cols-[1.2fr_1fr] md:items-center">
+        <div className="mx-auto max-w-6xl px-5 md:px-10 pt-2 md:pt-8 pb-14 md:pb-20">
+          <div className="grid gap-10 md:gap-14 md:grid-cols-[1.15fr_1fr] md:items-center">
             <div>
-              <p className="text-[12px] font-mono uppercase tracking-[0.18em] text-(--color-accent) font-semibold mb-5">
-                AI Operator & Educator
-              </p>
-              <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">
-                Hey, I'm <br />
-                <span>Adam.</span>
+              <span className="inline-flex items-center gap-2 rounded-full border hairline bg-(--color-card-2) px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-(--color-accent-deep)">
+                <span className="size-1.5 rounded-full bg-(--color-accent)" />
+                The Authority Engine
+              </span>
+
+              <h1 className="display-serif mt-6 text-[clamp(2.6rem,6.5vw,5rem)]">
+                I make AI actually
+                <br />
+                work for{" "}
+                <span className="italic text-(--color-accent-deep)">
+                  business owners.
+                </span>
               </h1>
-              <p className="mt-7 max-w-md text-[17px] text-(--color-muted) leading-[1.65]">
-                I make AI work for operators. Whether you're running a franchise,
-                building a service business, or just trying to keep up, I've got
-                you covered. Everything I know is right here. All free.
+
+              <p className="mt-6 max-w-md text-[17px] text-(--color-muted) leading-[1.6]">
+                I help founders build an Authority Engine, the AI-powered
+                content system that turns posts into paying clients. No content
+                team. No living in the DMs.
               </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-5">
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href={BOOK}
+                  className="inline-flex items-center gap-2 rounded-full bg-(--color-accent) text-(--color-fg) px-5 py-3 text-sm font-semibold hover:bg-(--color-accent-bright) transition-colors"
+                >
+                  Work with me
+                  <ArrowUpRight className="size-4" />
+                </a>
                 <Link
                   href="/resources"
-                  className="inline-flex items-center gap-2 rounded-full bg-(--color-fg) text-(--color-bg) px-5 py-2.5 text-sm font-medium hover:bg-(--color-accent) transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border hairline bg-(--color-card) px-5 py-3 text-sm font-semibold hover:border-(--color-fg) transition-colors"
                 >
-                  Browse Resources
-                  <ArrowUpRight className="size-4" />
-                </Link>
-                <Link
-                  href="/about"
-                  className="text-sm font-medium text-(--color-fg) hover:text-(--color-accent) transition-colors"
-                >
-                  My story →
+                  Free resources
                 </Link>
               </div>
 
-              <div className="mt-10 flex items-center gap-5 text-(--color-muted-2)">
-                <a
-                  href="https://www.instagram.com/adamhafnerr"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="hover:text-(--color-fg) transition-colors"
-                >
+              <div className="mt-9 flex items-center gap-5 text-(--color-muted-2)">
+                <a href="https://www.instagram.com/adam.hafner" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-(--color-fg) transition-colors">
                   <IconInstagram className="size-[18px]" />
                 </a>
-                <a
-                  href="https://www.tiktok.com/@adamhafner"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="TikTok"
-                  className="hover:text-(--color-fg) transition-colors"
-                >
-                  <IconTikTok className="size-[18px]" />
-                </a>
-                <a
-                  href="https://www.youtube.com/@adamhafner"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="YouTube"
-                  className="hover:text-(--color-fg) transition-colors"
-                >
+                <a href="https://www.youtube.com/@AdamHafner" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="hover:text-(--color-fg) transition-colors">
                   <IconYouTube className="size-[18px]" />
                 </a>
-                <a
-                  href="mailto:adamhafner10@gmail.com"
-                  aria-label="Email"
-                  className="hover:text-(--color-fg) transition-colors"
-                >
+                <a href="https://www.tiktok.com/@adamhafner" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="hover:text-(--color-fg) transition-colors">
+                  <IconTikTok className="size-[18px]" />
+                </a>
+                <a href="mailto:adamhafner10@gmail.com" aria-label="Email" className="hover:text-(--color-fg) transition-colors">
                   <IconMail className="size-[18px]" />
                 </a>
               </div>
             </div>
 
-            <Reveal delay={0.15}>
-              <PortraitCard />
-            </Reveal>
+            {/* Hero identity card */}
+            <div className="relative">
+              <div className="rounded-[28px] border hairline bg-(--color-card) p-7 md:p-8 shadow-[0_26px_60px_-30px_rgba(20,33,61,0.4)]">
+                <div className="flex flex-col items-center text-center">
+                  <span className="grid place-items-center size-20 rounded-full bg-(--color-fg) text-(--color-bg) font-display text-2xl font-semibold">
+                    AH
+                  </span>
+                  <h2 className="mt-4 text-xl font-display font-semibold">Adam Hafner</h2>
+                  <p className="text-sm text-(--color-muted-2)">AI operator, not slideware</p>
+                </div>
+                <div className="mt-6 space-y-2.5">
+                  {engine.map((e) => (
+                    <div
+                      key={e.k}
+                      className="flex items-center justify-between rounded-xl bg-(--color-card-2) border hairline px-4 py-3"
+                    >
+                      <span className="font-display text-base font-semibold">{e.k}</span>
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-(--color-accent-deep)">
+                        {e.tag}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* RESOURCES PREVIEW */}
+      {/* PROOF / RESULTS */}
+      <section className="relative bg-(--color-bg-2)">
+        <div className="mx-auto max-w-6xl px-5 md:px-10 py-16 md:py-24">
+          <div className="max-w-2xl">
+            <p className="eyebrow mb-3">Real results</p>
+            <h2 className="display-serif text-[clamp(2rem,5vw,3.25rem)]">
+              Content into clients, not just impressions.
+            </h2>
+          </div>
+
+          {/* Carson case study */}
+          <div className="mt-10 rounded-[28px] border hairline bg-(--color-fg) text-(--color-bg) overflow-hidden">
+            <div className="grid md:grid-cols-[1.2fr_1fr] gap-8 p-8 md:p-12 items-center">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-(--color-accent)">
+                  Founder case study
+                </p>
+                <h3 className="mt-3 font-display text-2xl md:text-3xl font-semibold leading-tight">
+                  Carson turned a quiet feed into a growth machine.
+                </h3>
+                <p className="mt-4 text-[15px] leading-relaxed text-(--color-bg)/70 max-w-md">
+                  One video crossed 80M views. Same expertise, new engine:
+                  content built to pull the right audience at scale.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-(--color-bg)/[0.06] border border-(--color-bg)/10 p-7 text-center">
+                <div className="flex items-center justify-center gap-3">
+                  <span className="font-display text-2xl md:text-3xl font-semibold text-(--color-bg)/50">
+                    300K
+                  </span>
+                  <ArrowUpRight className="size-6 text-(--color-accent)" />
+                  <span className="font-display text-4xl md:text-5xl font-semibold text-(--color-accent)">
+                    1.7M
+                  </span>
+                </div>
+                <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-(--color-bg)/50">
+                  Carson · followers in ~90 days
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* supporting proof strip — DB-verified follower growth */}
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            {[
+              { n: "10.5k", d: "followers", k: "Gabe · near zero to a real brand", v: "From ~100 followers in under 3 months, plus a 1.4M-view video." },
+              { n: "+235%", d: "followers", k: "Sarah · coaching founder", v: "4.1k to 13.8k in six weeks, after five agencies had failed her." },
+              { n: "50k", d: "followers", k: "Alber Legal · service business", v: "A law firm grown from 44k, proof the engine works past lifestyle niches." },
+            ].map((s) => (
+              <div key={s.k} className="rounded-2xl border hairline bg-(--color-card) p-6">
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-display text-3xl font-semibold text-(--color-accent-deep)">{s.n}</span>
+                  <span className="text-xs text-(--color-muted-2)">{s.d}</span>
+                </div>
+                <div className="mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-(--color-fg)">
+                  {s.k}
+                </div>
+                <p className="mt-1.5 text-sm text-(--color-muted) leading-relaxed">{s.v}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* THE AUTHORITY ENGINE */}
       <section className="relative">
         <div className="mx-auto max-w-6xl px-5 md:px-10 py-16 md:py-24">
-          <div className="max-w-3xl">
-            <p className="text-[12px] font-mono uppercase tracking-[0.18em] text-(--color-accent) font-semibold mb-3">
-              Free Resources
-            </p>
-            <h2 className="text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-[1.05] tracking-[-0.025em]">
-              I'm giving away all my prompts for free.
-              <br className="hidden md:block" />
-              <span className="text-(--color-muted-2)"> Every single one.</span>
+          <div className="max-w-2xl">
+            <p className="eyebrow mb-3">The mechanism</p>
+            <h2 className="display-serif text-[clamp(2rem,5vw,3.25rem)]">
+              One engine. Three moving parts.
             </h2>
-            <p className="mt-5 max-w-xl text-(--color-muted) leading-relaxed text-[17px]">
-              Hundreds of hours of testing, distilled into prompts, frameworks,
-              and workflows you can use today.
+            <p className="mt-5 text-(--color-muted) leading-relaxed text-[17px]">
+              Attract, Amplify, Automate. Content that pulls the right people,
+              ads that scale what works, and AI that runs it all so you get your
+              week back.
             </p>
           </div>
 
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {engine.map((e, i) => (
+              <div key={e.k} className="rounded-2xl border hairline bg-(--color-card) p-7">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-sm text-(--color-muted-2)">
+                    0{i + 1}
+                  </span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-(--color-accent-deep)">
+                    {e.tag}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-display text-2xl font-semibold">{e.k}</h3>
+                <p className="mt-2 text-[15px] text-(--color-muted) leading-relaxed">
+                  {e.v}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FREE RESOURCES */}
+      <section className="relative bg-(--color-bg-2)">
+        <div className="mx-auto max-w-6xl px-5 md:px-10 py-16 md:py-24">
+          <div className="max-w-3xl">
+            <p className="eyebrow mb-3">Free resources</p>
+            <h2 className="display-serif text-[clamp(2rem,5vw,3.25rem)]">
+              I am giving away my prompts, frameworks, and workflows for free.
+            </h2>
+            <p className="mt-5 max-w-xl text-(--color-muted) leading-relaxed text-[17px]">
+              Hundreds of hours of testing, distilled into things you can use
+              today.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
             {featured.map((r) => (
               <ResourceCard key={r.slug} meta={r} />
             ))}
@@ -123,7 +244,7 @@ export default async function Home() {
           <div className="mt-12 flex justify-center">
             <Link
               href="/resources"
-              className="inline-flex items-center gap-2 rounded-full border hairline bg-(--color-card) px-5 py-2.5 text-sm font-medium hover:border-(--color-fg) transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border hairline bg-(--color-card) px-5 py-3 text-sm font-semibold hover:border-(--color-fg) transition-colors"
             >
               See all resources
               <ArrowUpRight className="size-4" />
@@ -133,142 +254,41 @@ export default async function Home() {
       </section>
 
       {/* NEWSLETTER */}
-      <section className="relative bg-(--color-bg-2)">
+      <section className="relative">
         <div className="mx-auto max-w-6xl px-5 md:px-10 py-16 md:py-20 text-center">
-          <p className="text-[12px] font-mono uppercase tracking-[0.18em] text-(--color-accent) font-semibold mb-3">
-            Newsletter
-          </p>
-          <h2 className="text-[clamp(2rem,5vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.025em] max-w-3xl mx-auto">
+          <p className="eyebrow mb-3">Newsletter</p>
+          <h2 className="display-serif text-[clamp(2rem,5vw,3rem)] max-w-3xl mx-auto">
             The AI breakdown that actually makes sense.
           </h2>
           <p className="mt-5 max-w-xl mx-auto text-(--color-muted) leading-relaxed">
-            Every week. The prompts, tools, and systems that actually moved the
-            numbers at Cadence that week. Short, free, you can bail any time.
+            Every week. The prompts, tools, and systems that actually move the
+            numbers. Short, free, you can bail any time.
           </p>
           <div className="mt-8 max-w-md mx-auto">
             <NewsletterInline />
           </div>
-          <p className="mt-4 text-xs text-(--color-muted-2)">
-            Join the operators reading along. No spam. Unsubscribe whenever.
-          </p>
         </div>
       </section>
 
-      {/* WORK WITH ME (lighter, not full-bleed dark) */}
+      {/* WORK WITH ME CTA */}
       <section className="relative">
-        <div className="mx-auto max-w-6xl px-5 md:px-10 py-16 md:py-24">
-          <div className="grid gap-12 md:grid-cols-[1.1fr_1fr] md:items-center">
-            <div>
-              <p className="text-[12px] font-mono uppercase tracking-[0.18em] text-(--color-accent) font-semibold mb-3">
-                Cadence Solutions
-              </p>
-              <h2 className="text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-[1.05] tracking-[-0.025em]">
-                Need AI to actually work for your business?
-              </h2>
-              <p className="mt-5 max-w-xl text-(--color-muted) leading-relaxed text-[17px]">
-                I help operators cut through the AI hype and build the
-                workflows, automations, and lead engines that actually move the
-                needle. Direct, hands-on, accountable to numbers.
-              </p>
-              <Link
-                href="/work-with-me"
-                className="mt-7 inline-flex items-center gap-2 rounded-full bg-(--color-fg) text-(--color-bg) px-5 py-2.5 text-sm font-medium hover:bg-(--color-accent) transition-colors"
-              >
-                Get my help
-                <ArrowUpRight className="size-4" />
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              {[
-                { k: "Lead Engine", v: "Full local marketing takeover for franchises and operators." },
-                { k: "Advisory", v: "90 days inside your team building the system." },
-                { k: "Custom Builds", v: "Internal tools, agent stacks, automations." },
-                { k: "Workshops", v: "Train your team to run AI workflows themselves." },
-              ].map((t) => (
-                <div
-                  key={t.k}
-                  className="rounded-xl border hairline bg-(--color-card) p-5"
-                >
-                  <div className="text-[13px] font-mono uppercase tracking-[0.14em] text-(--color-accent) font-semibold">
-                    {t.k}
-                  </div>
-                  <p className="mt-2 text-sm text-(--color-muted) leading-relaxed">
-                    {t.v}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* TOOLS */}
-      <section className="relative bg-(--color-bg-2)">
-        <div className="mx-auto max-w-6xl px-5 md:px-10 py-16 md:py-24">
-          <div className="max-w-2xl">
-            <p className="text-[12px] font-mono uppercase tracking-[0.18em] text-(--color-accent) font-semibold mb-3">
-              My Favorite Tools
-            </p>
-            <h2 className="text-[clamp(2rem,5vw,3.25rem)] font-extrabold leading-[1.05] tracking-[-0.025em]">
-              Tools I actually use.
+        <div className="mx-auto max-w-6xl px-5 md:px-10 pb-8">
+          <div className="rounded-[28px] bg-(--color-fg) text-(--color-bg) px-8 md:px-14 py-14 md:py-16 text-center">
+            <h2 className="display-serif text-[clamp(2rem,5vw,3.25rem)]">
+              Ready to build your engine?
             </h2>
-            <p className="mt-5 text-(--color-muted) leading-relaxed">
-              The ones that earned a permanent spot in my workflow after I
-              tested everything else.
+            <p className="mt-4 max-w-lg mx-auto text-(--color-bg)/70 leading-relaxed">
+              If you are a founder with a real offer and you are the bottleneck
+              on content, let us build the system that turns your posts into
+              paying clients.
             </p>
-          </div>
-
-          <div className="mt-12 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                name: "Claude Code",
-                what: "AI coding agent from Anthropic. Build, debug, and ship faster.",
-                href: "https://claude.com/product/claude-code",
-              },
-              {
-                name: "ManyChat",
-                what: "IG DM automation. One comment becomes a qualified lead.",
-                href: "https://manychat.com",
-              },
-              {
-                name: "Hetzner",
-                what: "Cheap, fast boxes. Whole products run on a €4 VPS.",
-                href: "https://hetzner.com",
-              },
-              {
-                name: "Next.js",
-                what: "Frontend framework I use for every site, including this one.",
-                href: "https://nextjs.org",
-              },
-              {
-                name: "FastAPI",
-                what: "Python backend. From def to a live route in seconds.",
-                href: "https://fastapi.tiangolo.com",
-              },
-              {
-                name: "Cursor",
-                what: "Editor with the model in the loop. The default for me now.",
-                href: "https://cursor.com",
-              },
-            ].map((t) => (
-              <a
-                key={t.name}
-                href={t.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group rounded-xl border hairline bg-(--color-card) p-5 hover:border-(--color-fg) transition-colors"
-              >
-                <h3 className="text-base font-bold tracking-tight text-(--color-fg)">
-                  {t.name}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-(--color-muted)">
-                  {t.what}
-                </p>
-                <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-medium text-(--color-accent) group-hover:gap-1.5 transition-all">
-                  Try it <ArrowUpRight className="size-3" />
-                </span>
-              </a>
-            ))}
+            <a
+              href={BOOK}
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-(--color-accent) text-(--color-fg) px-6 py-3 text-sm font-semibold hover:bg-(--color-accent-bright) transition-colors"
+            >
+              Book a call
+              <ArrowUpRight className="size-4" />
+            </a>
           </div>
         </div>
       </section>

@@ -59,12 +59,12 @@ export function SiteNav() {
         </nav>
 
         <div className="hidden md:block">
-          <Link
-            href="/work-with-me"
-            className="inline-flex items-center rounded-full bg-(--color-oxblood) text-white px-4 py-1.5 text-[13px] font-medium tracking-wide hover:bg-(--color-oxblood-bright) transition-colors"
+          <a
+            href="https://book.adamhafner.com"
+            className="inline-flex items-center rounded-full bg-(--color-accent) text-(--color-fg) px-4 py-1.5 text-[13px] font-semibold tracking-wide hover:bg-(--color-accent-bright) transition-colors"
           >
             Work with me
-          </Link>
+          </a>
         </div>
 
         <button
@@ -99,13 +99,13 @@ export function SiteNav() {
                 </Link>
               );
             })}
-            <Link
-              href="/work-with-me"
+            <a
+              href="https://book.adamhafner.com"
               onClick={() => setOpen(false)}
-              className="mt-4 inline-flex items-center justify-center rounded-full bg-(--color-oxblood) text-white px-5 py-3 text-sm font-medium"
+              className="mt-4 inline-flex items-center justify-center rounded-full bg-(--color-accent) text-(--color-fg) px-5 py-3 text-sm font-semibold"
             >
               Work with me
-            </Link>
+            </a>
           </nav>
         </div>
       )}

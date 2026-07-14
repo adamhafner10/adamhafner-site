@@ -1,27 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  /* Editorial cream palette — black ink on warm paper, oxblood accent */
-  --color-bg: #f5f0e8;
-  --color-bg-2: #efe7d8;
-  --color-fg: #0a0a0a;
-  --color-muted: #4a4441;
-  --color-muted-2: #7a716c;
-  --color-line: #d8cfc1;
-  --color-line-2: #c7bca9;
+  /* Midnight + Amber — warm cream paper, deep navy ink, single amber accent */
+  --color-bg: #f4efe4;
+  --color-bg-2: #ece4d3;
+  --color-fg: #14213d;
+  --color-muted: #3a4560;
+  --color-muted-2: #6b7488;
+  --color-line: #e2daca;
+  --color-line-2: #d5cab3;
   --color-card: #ffffff;
-  --color-card-2: #fbf7ee;
+  --color-card-2: #fbf6ec;
 
-  /* Warm terra accent in the spirit of Mav's site */
-  --color-accent: #c44e1b;
-  --color-accent-bright: #de5d28;
-  --color-accent-deep: #8e3712;
-  /* Legacy aliases so older class names keep resolving while we transition */
-  --color-oxblood: #c44e1b;
-  --color-oxblood-bright: #de5d28;
-  --color-oxblood-deep: #8e3712;
+  /* One accent: amber. Used sparingly against navy ink. */
+  --color-accent: #e0a526;
+  --color-accent-bright: #edb63a;
+  --color-accent-deep: #9c6e10;
+  --color-accent-soft: #f7e7c0;
+  /* Legacy aliases (older class names) now resolve to amber, not oxblood */
+  --color-oxblood: #e0a526;
+  --color-oxblood-bright: #edb63a;
+  --color-oxblood-deep: #9c6e10;
 
-  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-dm-sans);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -38,8 +40,17 @@ body {
 }
 
 ::selection {
-  background: var(--color-oxblood);
-  color: #fff;
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+/* Serif display for headings, in the spirit of the #8 layout */
+.font-display { font-family: var(--font-display), Georgia, serif; }
+.display-serif {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
