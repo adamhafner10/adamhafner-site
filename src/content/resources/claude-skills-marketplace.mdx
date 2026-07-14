@@ -10,7 +10,7 @@ preview: "A Claude Code skill is a packaged, installable workflow with its own c
 includes:
   - "What a skill actually is and how it differs from a saved prompt or a tool"
   - "The anatomy of a skill directory: SKILL.md, scripts, context files"
-  - "The three skills I shipped from Cadence: carousel-builder, creative-library, content-os"
+  - "The three skills I shipped: carousel-builder, creative-library, content-os"
   - "30-second install: how anyone on your team can pull a skill"
   - "Full skill template you can fork: CLAUDE.md, file structure, install hooks"
   - "Sample input and output from the carousel-builder skill"
@@ -27,12 +27,12 @@ A skill is not a prompt. A prompt is a string you paste. A skill is a directory:
 
 For an agency, this is the difference between "we have a process" and "the process is a runnable artifact."
 
-## The three skills I shipped from Cadence
+## The three skills I shipped
 
 | Skill | What it does |
 |---|---|
 | `carousel-builder` | Takes a content idea, outputs a structured `content.json` for our v4 carousel template. Zero manual reformatting. |
-| `cadence-creative-library` | Indexes our brand assets and copy patterns. Claude can pull from it mid-task. |
+| `creative-library` | Indexes brand assets and copy patterns. Claude can pull from it mid-task. |
 | `content-os` | Our internal content production system, packaged so any operator on the team runs the same checklist. |
 
 Each one started as a doc. Then I noticed I was pasting the same instructions into Claude every time. That's the smell. That's a skill waiting to be pulled out.

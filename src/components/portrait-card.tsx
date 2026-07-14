@@ -41,7 +41,7 @@ export function PortraitCard() {
       )}
 
       <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.18em] text-(--color-muted-2)">
-        <span>Cadence · 2026</span>
+        <span>Adam Hafner · 2026</span>
         <span>Hafner</span>
       </div>
     </div>

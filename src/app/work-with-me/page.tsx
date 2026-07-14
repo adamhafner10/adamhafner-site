@@ -4,7 +4,7 @@ import { ApplicationForm } from "@/components/application-form";
 export const metadata: Metadata = {
   title: "Work With Me — Adam Hafner",
   description:
-    "Lead engine takeover, operator advisory, or custom build. The Cadence team takes on a small number of operator engagements per quarter.",
+    "Done-with-you build of your Operator Stack. I take on a small number of founders at a time.",
 };
 
 const services = [
@@ -52,7 +52,7 @@ export default function WorkWithMePage() {
       <div className="max-w-3xl">
         <div className="eyebrow mb-3">// work with me</div>
         <h1 className="display text-[clamp(2.5rem,7vw,5rem)]">
-          Bring the Cadence stack into your business.
+          Bring the Operator Stack into your business.
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-(--color-muted) leading-relaxed">
           If you want more than prompts and tutorials, my team and I run real
