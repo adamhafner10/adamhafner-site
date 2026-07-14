@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  /* Vercel-style: near-black ink on white, hairline grays, single oxblood accent */
-  --color-bg: #ffffff;
-  --color-bg-2: #fafafa;
-  --color-fg: #0a0a0a;
-  --color-muted: #575757;
-  --color-muted-2: #8f8f8f;
-  --color-line: #eaeaea;
-  --color-line-2: #dcdcdc;
+  /* Vercel-style: near-black ink on a warm off-white, hairline grays, single oxblood accent */
+  --color-bg: #faf8f4;
+  --color-bg-2: #f2efe8;
+  --color-fg: #0f0d0c;
+  --color-muted: #5c554e;
+  --color-muted-2: #8c847a;
+  --color-line: #e8e2d6;
+  --color-line-2: #dbd3c4;
   --color-card: #ffffff;
-  --color-card-2: #fafafa;
+  --color-card-2: #faf8f4;
 
   /* One accent: oxblood */
   --color-accent: #7a1f2b;

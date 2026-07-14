@@ -6,10 +6,12 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 
+const BOOK = "https://book.adamhafner.com";
+
 const items = [
   { href: "/", label: "Home" },
   { href: "/resources", label: "Resources" },
-  { href: "/work-with-me", label: "Work With Me" },
+  { href: BOOK, label: "Work With Me", external: true },
   { href: "/about", label: "About" },
 ];
 
@@ -38,20 +40,22 @@ export function SiteNav() {
         >
           {items.map((it) => {
             const active =
-              it.href === "/"
+              !it.external &&
+              (it.href === "/"
                 ? pathname === "/"
-                : pathname === it.href || pathname?.startsWith(it.href + "/");
-            return (
-              <Link
-                key={it.href}
-                href={it.href}
-                className={cn(
-                  "relative px-3.5 py-1.5 text-[13px] font-medium tracking-wide rounded-full transition-colors",
-                  active
-                    ? "bg-(--color-fg) text-(--color-bg)"
-                    : "text-(--color-muted) hover:text-(--color-fg)",
-                )}
-              >
+                : pathname === it.href || pathname?.startsWith(it.href + "/"));
+            const cls = cn(
+              "relative px-3.5 py-1.5 text-[13px] font-medium tracking-wide rounded-full transition-colors",
+              active
+                ? "bg-(--color-fg) text-(--color-bg)"
+                : "text-(--color-muted) hover:text-(--color-fg)",
+            );
+            return it.external ? (
+              <a key={it.href} href={it.href} className={cls}>
+                {it.label}
+              </a>
+            ) : (
+              <Link key={it.href} href={it.href} className={cls}>
                 {it.label}
               </Link>
             );
@@ -60,8 +64,8 @@ export function SiteNav() {
 
         <div className="hidden md:block">
           <a
-            href="https://book.adamhafner.com"
-            className="inline-flex items-center rounded-full bg-(--color-accent) text-(--color-fg) px-4 py-1.5 text-[13px] font-semibold tracking-wide hover:bg-(--color-accent-bright) transition-colors"
+            href={BOOK}
+            className="inline-flex items-center rounded-full bg-(--color-fg) text-white px-4 py-1.5 text-[13px] font-semibold tracking-wide hover:bg-(--color-accent) transition-colors"
           >
             Work with me
           </a>
@@ -82,27 +86,28 @@ export function SiteNav() {
           <nav className="mx-auto max-w-7xl px-5 py-4 flex flex-col">
             {items.map((it) => {
               const active =
-                it.href === "/"
+                !it.external &&
+                (it.href === "/"
                   ? pathname === "/"
-                  : pathname === it.href || pathname?.startsWith(it.href + "/");
-              return (
-                <Link
-                  key={it.href}
-                  href={it.href}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "py-3 text-base font-medium border-b hairline last:border-b-0",
-                    active ? "text-(--color-fg)" : "text-(--color-muted)",
-                  )}
-                >
+                  : pathname === it.href || pathname?.startsWith(it.href + "/"));
+              const cls = cn(
+                "py-3 text-base font-medium border-b hairline last:border-b-0",
+                active ? "text-(--color-fg)" : "text-(--color-muted)",
+              );
+              return it.external ? (
+                <a key={it.href} href={it.href} onClick={() => setOpen(false)} className={cls}>
+                  {it.label}
+                </a>
+              ) : (
+                <Link key={it.href} href={it.href} onClick={() => setOpen(false)} className={cls}>
                   {it.label}
                 </Link>
               );
             })}
             <a
-              href="https://book.adamhafner.com"
+              href={BOOK}
               onClick={() => setOpen(false)}
-              className="mt-4 inline-flex items-center justify-center rounded-full bg-(--color-accent) text-(--color-fg) px-5 py-3 text-sm font-semibold"
+              className="mt-4 inline-flex items-center justify-center rounded-full bg-(--color-fg) text-white px-5 py-3 text-sm font-semibold"
             >
               Work with me
             </a>
