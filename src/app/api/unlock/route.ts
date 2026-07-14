@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { setUnlocked } from "@/lib/gate";
+import { subscribeToKit } from "@/lib/kit";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -19,8 +20,10 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Forward to ESP. Placeholder: stash in a webhook env var if set.
-  // Replace with ConvertKit / Klaviyo / Beehiiv API call later.
+  // Subscribe to Kit (ConvertKit). Never blocks the unlock if Kit is down.
+  await subscribeToKit(email);
+
+  // Optional generic webhook mirror, if configured.
   const webhook = process.env.EMAIL_CAPTURE_WEBHOOK;
   if (webhook) {
     try {
